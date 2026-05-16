@@ -1,0 +1,33 @@
+/* Card Portal Style */
+.card-portal {
+    transition: all 0.3s ease;
+    cursor: pointer;
+    min-height: 220px;
+}
+
+.card-portal:hover {
+    transform: scale(1.03);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    z-index: 2;
+}
+
+/* Icon Size */
+.icon-portal i {
+    font-size: 3.5rem;
+}
+
+/* Custom Color Mapel (Menyesuaikan Gambar) */
+.text-white-50 {
+    color: rgba(255, 255, 255, 0.7) !important;
+}
+
+/* Border tipis antar kartu agar terlihat seperti grid portal */
+.row.g-4 > [class*='col-'] {
+    padding: 2px; /* Memberikan celah tipis seperti gambar referensi */
+}
+
+@media (max-width: 576px) {
+    .icon-portal i {
+        font-size: 2.5rem;
+    }
+}

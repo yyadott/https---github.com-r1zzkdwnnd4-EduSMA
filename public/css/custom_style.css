@@ -1,0 +1,372 @@
+:root {
+    /* Color Palette */
+    --clr-text: #070708;
+    --clr-bg: #ffffff;
+    --clr-primary: #6c1a1a;
+    --clr-secondary: #4d4d4d;
+    --clr-accent: #f89696;
+    --clr-white: #ffffff;
+    --transition-fast: 0.3s ease;
+}
+
+/* 1. Utilitas Background (Sangat berguna di elemen HTML apa pun) */
+.bg-primary   { background-color: var(--clr-primary) !important; }
+.bg-edu-primary { background-color: var(--clr-primary) !important;}
+.bg-secondary { background-color: var(--clr-secondary) !important; }
+.bg-accent    { background-color: var(--clr-accent) !important; }
+.bg-dark      { background-color: var(--clr-bg) !important; }
+
+/* 2. Utilitas Teks */
+.text-main    { color: var(--clr-text); }
+.text-primary { color: var(--clr-primary); }
+.text-edu-primary { color: var(--clr-primary); }
+.text-accent  { color: var(--clr-accent); }
+.text-light   { color: var(--clr-secondary); }
+.text-white   { color: var(--clr-white); }
+
+/* 2. Utilitas Border (Sangat berguna di elemen HTML apa pun) */
+.border-primary   { border-color: var(--clr-primary) !important; }
+.border-edu-primary { border-color: var(--clr-primary) !important;}
+.border-secondary { border-color: var(--clr-secondary) !important; }
+.border-accent    { border-color: var(--clr-accent) !important; }
+.border-dark      { border-color: var(--clr-bg) !important; }
+
+/* 3. Komponen Input yang Lebih Dinamis */
+.input-custom {
+    border: 2px solid var(--clr-secondary);
+    background-color: var(--clr-bg);
+    color: var(--clr-white); /* Mengubah teks jadi putih karena background gelap */
+    padding: 10px 15px;
+    border-radius: 8px;
+    transition: var(--transition-fast);
+}
+
+.text-main { color: #333333; }
+.text-primary { color: var(--clr-primary) !important;
+}
+
+.form-control:focus {
+    border-color: var(--clr-primary);
+    box-shadow: none;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    transition: 0.3s;
+}
+.cursor-pointer { cursor: pointer; }
+
+.navbar-nav-desktop {
+    gap: 20px;
+}
+
+.nav-link-custom {
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    padding: 5px 10px;
+    border-radius: 8px;
+}
+
+.nav-link-custom:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.nav-link-custom.active {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.2);
+    font-weight: bold;
+}
+
+/* Pastikan brand-center tidak menabrak menu desktop */
+@media (min-width: 992px) {
+    .navbar-brand-center {
+        /* Jika menabrak, Anda bisa menyesuaikan transform atau posisi */
+        /* Namun biasanya EDUSMA di tengah tetap aman jika menu diletakkan di sisi kiri navbar */
+    }
+}
+
+.navbar-brand-center {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    margin-right: 0 !important;
+    padding: 5px 15px;
+    border-radius: 10px;
+}
+
+/* Penyesuaian untuk tampilan mobile agar tidak bertabrakan */
+@media (max-width: 576px) {
+    .navbar-brand-center span {
+        font-size: 1.1rem; /* Mengecilkan teks di layar sangat kecil */
+    }
+    .navbar-brand-center img {
+        width: 25px;
+    }
+}
+
+/* Container Item Akses Cepat Mobile */
+.quick-access-mobile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    transition: 0.3s;
+    color: var(--clr-primary);
+}
+
+/* Lingkaran Putih Ikon */
+.quick-access-mobile .icon-circle {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 8px;
+    font-size: 1.6rem;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+     color: var(--clr-primary);
+}
+
+/* Penyesuaian Margin untuk Konten di Bawah Banner */
+.d-md-none + h2 {
+    margin-top: 20px;
+}
+
+/* Efek Kartu 3D */
+.card-3d {
+    background: #ffffff;
+    border: 1px solid rgba(0,0,0,0.05);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+}
+
+.card-3d:hover {
+    transform: translateY(-12px) rotateX(2deg) rotateY(2deg);
+    box-shadow: 0 20px 30px rgba(108, 26, 26, 0.15) !important;
+    border-color: var(--clr-primary);
+}
+
+/* Tombol dengan Bayangan 3D */
+.btn-masuk-kelas {
+    background-color: var(--clr-primary);
+    border: none;
+    border-bottom: 4px solid #4a0d0d; /* Bayangan tombol */
+    border-radius: 12px;
+    transition: all 0.2s ease;
+}
+
+.btn-masuk-kelas:hover {
+    background-color: #7d1e1e;
+    transform: translateY(-2px);
+    border-bottom-width: 5px;
+    color: white;
+}
+
+.btn-masuk-kelas:active {
+    transform: translateY(2px);
+    border-bottom-width: 1px;
+}
+
+/* Detail Box Inner Shadow */
+.shadow-inner {
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+    border: 1px solid rgba(255,255,255,0.8);
+}
+
+/* Animasi Panah */
+.animate-arrow {
+    transition: transform 0.3s ease;
+}
+
+.card-3d:hover .animate-arrow {
+    transform: translateX(5px);
+}
+
+/* Dot Status */
+.dot-status {
+    height: 8px;
+    width: 8px;
+    background-color: var(--clr-primary);
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 0 0 8px var(--clr-primary);
+}
+
+/* Container Utama (Oval Vertikal) */
+.search-pill-container {
+    width: 40px;
+    height: 40px;
+    background: #ffffff;
+    border: 3px solid #6c1a1a;
+    border-radius: 50px;
+    position: relative;
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+}
+
+/* State Aktif (Melebar) */
+.search-pill-container.active {
+    width: 450px; /* Lebar maksimal saat terbuka */
+    height: 60px; /* Kembali ke tinggi bar normal */
+    border-radius: 30px;
+}
+
+/* Button Trigger (Ikon) */
+.btn-pill-trigger {
+    background: none;
+    border: none;
+    width: 70px; /* Sama dengan lebar container saat tertutup */
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0; /* WAJIB: Menghapus spasi bawaan button */
+    color: #1a2a3a;
+    font-size: 1.3rem; /* Ukuran ikon diperbesar */
+    transition: all 0.3s ease;
+}
+
+/* Penyesuaian ikon saat aktif */
+.search-pill-container.active .btn-pill-trigger {
+    width: 60px;
+    font-size: 1.2rem;
+}
+
+/* Input Styling */
+.input-expand-pill {
+    border: none;
+    outline: none;
+    background: transparent;
+    width: 0;
+    padding: 0;
+    opacity: 0;
+    font-weight: 600;
+    transition: all 0.4s ease;
+}
+
+.search-pill-container.active .input-expand-pill {
+    width: 100%;
+    padding: 0 10px;
+    opacity: 1;
+}
+
+/* Tombol Close */
+.btn-close-pill {
+    background: none;
+    border: none;
+    color: #999;
+    padding: 0 20px;
+    font-size: 1.2rem;
+}
+
+/* Styling Sidebar */
+.offcanvas {
+    border: none !important;
+}
+
+.active-sidebar-item {
+    color: var(--clr-primary);
+    background-color: #f0fdfa;
+    border-left: 5px solid var(--clr-primary) !important;
+    font-weight: bold;
+}
+
+/* Transisi agar perpindahan terasa halus */
+.list-group-item {
+    transition: all 0.3s ease;
+}
+
+.list-group-item:hover:not(.active-sidebar-item) {
+    background-color: #f8f9fa;
+    color: var(--clr-primary) !important; /* Hover jadi merah marun */
+}
+
+.list-group-item i {
+    width: 25px;
+    text-align: center;
+}
+
+/* Animasi Ikon Hamburger */
+.btn-hamburger .icon-bar {
+    transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* Saat Sidebar Terbuka, Ikon Berputar */
+.btn-hamburger[aria-expanded="true"] .icon-bar {
+    transform: rotate(90deg);
+    color: var(--clr-accent) !important;
+}
+
+/* Memungkinkan Scroll meskipun Offcanvas Aktif */
+/* Bootstrap secara default menambahkan 'overflow: hidden' pada body, kita timpa jika perlu */
+body.offcanvas-active {
+    overflow: auto !important;
+}
+
+/* Sidebar Custom Styling sesuai SINAU */
+.offcanvas {
+    transition: transform 0.4s ease-in-out !important;
+    background-color: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(10px);
+}
+
+.active-sidebar-item {
+    border-left: 5px solid var(--clr-primary) !important;
+    color: var(--clr-primary) !important;
+    background-color: #f0fdfa !important;
+    font-weight: bold;
+}
+
+/* Dashboard Siswa */
+/* Stats Card Animation */
+.card-stats-3d {
+    transition: all 0.3s ease;
+}
+.card-stats-3d:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1) !important;
+}
+
+/* Banner Decoration */
+.banner-decoration {
+    position: absolute;
+    right: -50px;
+    top: -50px;
+    width: 200px;
+    height: 200px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    z-index: 1;
+}
+
+/* Badge Soft Colors */
+.bg-soft-danger { background-color: #ffe5e5; }
+.bg-soft-primary { background-color: #e5f0ff; }
+
+/* Timeline UI */
+.dot-timeline {
+    position: absolute;
+    left: -7px;
+    top: 5px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+}
+
+/* Icon Shape */
+.icon-shape {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+}
